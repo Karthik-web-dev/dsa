@@ -15,7 +15,7 @@ public class KadaneAlgo {
                 for (int k = i; k <= j; k++) {
                     sum = sum + arr.get(k);
                 }
-                max_sum = max(max_sum, sum);
+                max_sum = Integer.max(max_sum, sum);
             }
         }
         return max_sum;
@@ -28,13 +28,53 @@ public class KadaneAlgo {
             int sum = 0;
             for (int j = i; j < n; j++) {
                 sum += arr.get(j);
-                max_sum = max(max_sum, sum);
+                max_sum = Integer.max(max_sum, sum);
             }
         }
         return max_sum;
     }
 
-    public static int maxSubArraySum_optimal(ArrayList<Integer> arr) {
+    public static int[] maxSubArraySum_optimal(ArrayList<Integer> arr) {
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        int n = arr.size();
+        for (int i = 0; i < n; i++) {
+            sum += arr.get(n);
+
+            if (sum > max) {
+                max = sum;
+            }
+
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+        return max == 0 ? new int[] {} : new int[] { max };
+    }
+
+    public static int[] print_maxSubArraySum_optimal(ArrayList<Integer> arr) {
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        int start, ansStart, ansEnd = -1;
+        int n = arr.size();
+
+        for (int i = 0; i < n; i++) {
+            if (sum == 0)
+                start = i;
+
+            sum += arr.get(n);
+
+            if (sum > max) {
+                max = sum;
+                ansStart = start;
+                ansEnd = i;
+            }
+
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+        return max == 0 ? new int[] {} : new int[] { max };
     }
 
     public static void main(String[] args) throws Exception {

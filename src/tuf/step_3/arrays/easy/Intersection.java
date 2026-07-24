@@ -6,43 +6,43 @@ import java.util.*;
 public class Intersection {
     static final boolean LOCAL = true;
 
-    private static
-    ArrayList<Integer>
-    intersectionOfSortedArrays_brute(ArrayList<Integer> arr1, ArrayList<Integer> arr2) {
+    private static ArrayList<Integer> intersectionOfSortedArrays_brute(ArrayList<Integer> arr1,
+            ArrayList<Integer> arr2) {
         System.out.println("Hello!");
         ArrayList<Integer> arr = new ArrayList<>();
         return arr;
     }
 
-    private static ArrayList<Integer> intersectionOfSortedArrays_optimal(ArrayList<Integer> arr1, ArrayList<Integer> arr2) {
+    private static ArrayList<Integer> intersectionOfSortedArrays_optimal(ArrayList<Integer> arr1,
+            ArrayList<Integer> arr2) {
         ArrayList<Integer> result = new ArrayList<>();
         int i = 0;
         int j = 0;
         int n1 = arr1.size();
         int n2 = arr2.size();
 
-        while(i < n1 && j < n2) {
-            if(arr1.get(i) <= arr2.get(j)) {
-                if(result.isEmpty() || arr1.get(i) != result.get(result.size() - 1)) {
+        while (i < n1 && j < n2) {
+            if (arr1.get(i) <= arr2.get(j)) {
+                if (result.isEmpty() || arr1.get(i) != result.get(result.size() - 1)) {
                     result.add(arr1.get(i));
                 }
                 i++;
             } else {
-                if(result.isEmpty() || arr1.get(j) != result.get(result.size() - 1)) {
+                if (result.isEmpty() || arr1.get(j) != result.get(result.size() - 1)) {
                     result.add(arr2.get(j));
                 }
                 j++;
             }
         }
 
-        while(i < n1) {
-            if(result.isEmpty() || arr1.get(i) != result.get(result.size() - 1)) {
+        while (i < n1) {
+            if (result.isEmpty() || arr1.get(i) != result.get(result.size() - 1)) {
                 result.add(arr1.get(i));
             }
             i++;
         }
-        while(j < n2) {
-            if(result.isEmpty() || arr1.get(j) != result.get(result.size() - 1)) {
+        while (j < n2) {
+            if (result.isEmpty() || arr1.get(j) != result.get(result.size() - 1)) {
                 result.add(arr2.get(j));
             }
             j++;

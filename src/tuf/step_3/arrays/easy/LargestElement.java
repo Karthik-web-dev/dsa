@@ -21,16 +21,16 @@ public class LargestElement {
             input.add(number);
         }
 
-        /* Brute-Force Approach
-         *      First sort the array using any of the sorting algorithms and print array[n-1]
-         *      where n = size;
+        /*
+         * Brute-Force Approach
+         * First sort the array using any of the sorting algorithms and print
+         * array[n-1] where n = size;
          */
 
-
-        //Optimal solution
+        // Optimal solution
         int maximum = 0;
-        for(int i = 0; i < n; i++) {
-            if(input.get(i) > maximum) {
+        for (int i = 0; i < n; i++) {
+            if (input.get(i) > maximum) {
                 maximum = input.get(i);
             }
         }
