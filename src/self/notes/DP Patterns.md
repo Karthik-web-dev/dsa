@@ -1,0 +1,1 @@
+Frequency prefix = prefix sum over freq[], indexed by value, not position. pref[v] = count of elements ≤ v. O(1) per threshold query. Precondition: bounded value range (can allocate array of size maxValue). Alternative to sort+BS when values are small.
